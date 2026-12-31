@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101827"><title>JOJO BOT — Signal Monitor</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#131e30;--line:#26364d;--muted:#9aabc2;--text:#edf4ff;--amber:#fcd34d}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#101c30,#090f1b 60%);font:15px system-ui;color:var(--text)}
+main{max-width:920px;margin:auto;padding:22px 16px 40px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-size:25px;letter-spacing:.08em;margin:0}.sub,.small{color:var(--muted);font-size:13px;line-height:1.5}.status{border:1px solid #805f22;color:var(--amber);border-radius:999px;padding:7px 11px;font-size:12px;font-weight:700}
+.notice{margin:20px 0;padding:14px 15px;background:#332713;border:1px solid #76531c;border-radius:13px;color:#ffe8b0;line-height:1.45}
+h2{font-size:16px;margin:24px 0 12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:15px;min-width:0}
+.pair{font-weight:750;font-size:17px}.waiting{color:var(--amber);font-size:12px;font-weight:700;margin-top:9px}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}.kv:last-child{border:0}
+input{background:#0c1626;border:1px solid var(--line);color:var(--text);border-radius:9px;padding:10px;font:inherit;width:100%}
+button{border:0;background:#1e789d;color:white;border-radius:10px;padding:10px 14px;font-weight:700;margin-top:9px}
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.rule{padding:12px;border-radius:12px;background:#101a2a;border:1px solid var(--line);font-size:13px;line-height:1.5}
+footer{margin-top:25px;color:var(--muted);font-size:11px;line-height:1.5}@media(max-width:520px){.grid,.rules{grid-template-columns:1fr}main{padding:18px 13px 30px}}
+</style></head><body><main>
+<header class="top"><div><h1>JOJO BOT</h1><div class="sub">ICT strategy · multi-pair signal monitor</div></div><div class="status">● DATA NOT CONNECTED</div></header>
+<div class="notice"><strong>Signal preview only.</strong> This page is not connected to a live forex feed or MT5. It does not generate real signals, place trades, or access your broker account. No prices or trade setups shown here are live.</div>
+<h2>Watchlist</h2><section class="grid">
+<div class="card"><div class="pair">EURUSD</div><div class="waiting">WAITING FOR MARKET DATA</div><div class="small">HTF context · liquidity · 4H BOS · M15 entry</div></div>
+<div class="card"><div class="pair">GBPUSD</div><div class="waiting">WAITING FOR MARKET DATA</div><div class="small">HTF context · liquidity · 4H BOS · M15 entry</div></div>
+<div class="card"><div class="pair">USDCAD</div><div class="waiting">WAITING FOR MARKET DATA</div><div class="small">HTF context · liquidity · 4H BOS · M15 entry</div></div>
+<div class="card"><div class="pair">NZDCHF</div><div class="waiting">WAITING FOR MARKET DATA</div><div class="small">HTF context · liquidity · 4H BOS · M15 entry</div></div></section>
+<h2>Trading restrictions</h2><div class="card">
+<div class="kv"><span>Monday</span><strong>NO TRADING</strong></div><div class="kv"><span>NFP week</span><strong>NO TRADING</strong></div><div class="kv"><span>Daily loss limit</span><strong>2 losing setups</strong></div><div class="kv"><span>Setup execution</span><strong>First FVG 50% retracement only</strong></div></div>
+<h2>Monthly NFP date</h2><div class="card"><label for="nfp" class="small">Enter the actual NFP release date. This preview stores it only in this browser; it does not calculate or enforce a trading block.</label><input id="nfp" type="date"><button id="save">Save date on this phone</button><div id="msg" class="small" aria-live="polite"></div></div>
+<h2>Strategy checklist</h2><div class="rules">
+<div class="rule"><strong>Higher timeframe</strong><br>Monthly/weekly context, then daily and 4H/1H key levels. Wait when structure and candle direction conflict.</div>
+<div class="rule"><strong>Liquidity and BOS</strong><br>Previous day/week highs and lows, equal highs/lows, confirmed 4H/Daily swings. BOS requires candle close beyond structure.</div>
+<div class="rule"><strong>Displacement and FVG</strong><br>Displacement body ≥ 1.0 × ATR(14), close near its extreme, and creates a three-candle FVG.</div>
+<div class="rule"><strong>M15 execution</strong><br>At HTF level: sweep → MSS → displacement/FVG → first retracement to 50% midpoint. No chase.</div></div>
+<footer>Prototype interface only. A verified market-data connection, tested signal engine, risk calculations, and secure server-side controls are required before real use. Never enter broker passwords on this page.</footer>
+</main><script>
+const input=document.getElementById('nfp'),msg=document.getElementById('msg');try{input.value=localStorage.getItem('jojo_nfp_date')||''}catch(e){}
+document.getElementById('save').addEventListener('click',()=>{try{localStorage.setItem('jojo_nfp_date',input.value);msg.textContent=input.value?'Saved on this phone: '+input.value:'Date cleared.'}catch(e){msg.textContent='Browser storage unavailable.'}});
+</script></body></html>
