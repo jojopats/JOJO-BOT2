@@ -37,6 +37,16 @@ jobs:
           test -n "$ARCHIVE"
           unzip -q "$ARCHIVE" -d source
           test -d source/JOJO_BOT_Cloud_Build_Project/android
+          cat > source/jojo-jvm-target.init.gradle <<'EOF'
+          gradle.projectsEvaluated {
+            allprojects {
+              tasks.withType(org.gradle.api.tasks.compile.JavaCompile).configureEach {
+                sourceCompatibility = '17'
+                targetCompatibility = '17'
+              }
+            }
+          }
+          EOF
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
@@ -45,7 +55,7 @@ jobs:
 
       - name: Build debug APK
         working-directory: source/JOJO_BOT_Cloud_Build_Project/android
-        run: gradle --no-daemon assembleDebug
+        run: gradle --no-daemon -I ../../jojo-jvm-target.init.gradle assembleDebug
 
       - name: Verify APK
         run: |
