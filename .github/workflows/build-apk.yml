@@ -37,6 +37,21 @@ jobs:
           test -n "$ARCHIVE"
           unzip -q "$ARCHIVE" -d source
           test -d source/JOJO_BOT_Cloud_Build_Project/android
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("source/JOJO_BOT_Cloud_Build_Project/android/app/src/main/java/com/jojo/ictbot/MainActivity.kt")
+          s = p.read_text()
+          additions = [
+              "import okhttp3.MediaType.Companion.toMediaType",
+              "import okhttp3.RequestBody.Companion.toRequestBody",
+          ]
+          lines = s.splitlines()
+          package_index = next(i for i, line in enumerate(lines) if line.startswith("package "))
+          for item in reversed(additions):
+              if item not in lines:
+                  lines.insert(package_index + 1, item)
+          p.write_text("\\n".join(lines) + "\\n")
+          PY
           cat > source/jojo-jvm-target.init.gradle <<'EOF'
           gradle.projectsEvaluated {
             allprojects {
